@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harry's Blog</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background: #f4f4f9;
+      color: #333;
+    }
+
+    /* Navigation */
+    nav {
+      background: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    header img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: #444;
+    }
+
+    /* Blog Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    .box img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .box h4 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      background: #333;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Blog</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <img src="https://i.pinimg.com/736x/ca/d8/96/cad896cd7d46971543cd0ddc468a89e9.jpg" alt="Profile">
+    <h1>Welcome to Harry's Blog</h1>
+  </header>
+
+  <!-- Blog Section -->
+  <div class="container">
+    <div class="box">
+      <img src="https://picsum.photos/400/200?random=1" alt="blog">
+      <h4>Heading 1</h4>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo delectus omnis impedit. Dolores, dolorem.</p>
+    </div>
+    <div class="box">
+      <img src="https://picsum.photos/400/200?random=2" alt="blog">
+      <h4>Heading 2</h4>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo delectus omnis impedit. Dolores, dolorem.</p>
+    </div>
+    <div class="box">
+      <img src="https://picsum.photos/400/200?random=3" alt="blog">
+      <h4>Heading 3</h4>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo delectus omnis impedit. Dolores, dolorem.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Harry's Blog | Designed with ❤️</p>
+  </footer>
+
+</body>
+</html>

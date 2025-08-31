@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naff Fitness — Dark & Cute</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0c0a12;          /* deep dark */
+      --bg-soft:#110e1b;     /* slightly lighter */
+      --card:#171229;        /* card surface */
+      --muted:#a29bb8;       /* muted text */
+      --text:#f6f3ff;        /* primary text */
+      --accent:#ff7ad9;      /* pink */
+      --accent-2:#9f8cff;    /* lilac */
+      --accent-3:#6ce5e8;    /* mint */
+      --ring: 0 0 0 3px rgba(255,122,217,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.5);
+      --radius: 18px;
+      --radius-sm:12px;
+      --radius-lg:28px;
+      --blur: 14px;
+    }
+
+    /* Reset */
+    *,*::before,*::after{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; background:radial-gradient(1200px 800px at 10% -5%, rgba(159,140,255,.25), transparent 60%),
+                          radial-gradient(900px 700px at 110% 10%, rgba(255,122,217,.18), transparent 60%),
+                          linear-gradient(180deg, #0b0911 0%, #0c0a12 100%);
+      color:var(--text);
+      font-family: 'Poppins', 'Quicksand', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; height:auto; display:block; }
+    button{ font:inherit; color:inherit; }
+
+    /* Utilities */
+    .container{ width:min(1200px, 92%); margin-inline:auto; }
+    .pill{ display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .9rem; border-radius:999px; background:linear-gradient(135deg, rgba(255,122,217,.25), rgba(159,140,255,.25)); border:1px solid rgba(255,255,255,.08); backdrop-filter:saturate(140%) blur(6px); box-shadow:var(--shadow); }
+    .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.6rem; padding:.9rem 1.1rem; border-radius:14px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); border:none; cursor:pointer; box-shadow:0 10px 18px rgba(255,122,217,.25); transition:transform .15s ease, box-shadow .2s ease; }
+    .btn:hover{ transform:translateY(-2px); box-shadow:0 16px 26px rgba(159,140,255,.28); }
+    .btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,.12); box-shadow:none; }
+    .tag{ padding:.25rem .6rem; border-radius:999px; background:rgba(255,255,255,.075); border:1px dashed rgba(255,255,255,.15); font-size:.8rem; color:var(--muted); }
+
+    .glass{ background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); backdrop-filter: blur(var(--blur)) saturate(130%); box-shadow:var(--shadow); }
+    .card{ background:var(--card); border:1px solid rgba(255,255,255,.07); border-radius:var(--radius); box-shadow:var(--shadow); }
+
+    /* Header / Nav */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(12,10,18,.6);
+      backdrop-filter: blur(10px) saturate(120%);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; }
+    .brand{ display:flex; align-items:center; gap:.8rem; }
+    .logo{ width:44px; height:44px; border-radius:50%; background:radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2)); box-shadow:0 0 0 4px rgba(255,122,217,.15); }
+    .brand h1{ font-size:1.05rem; letter-spacing:.5px; }
+    .nav ul{ list-style:none; display:flex; gap:1rem; }
+    .nav a{ padding:.6rem .8rem; border-radius:12px; color:var(--muted); transition:background .2s ease,color .2s ease; }
+    .nav a:hover, .nav a.active{ background:rgba(255,255,255,.07); color:var(--text); }
+
+    .nav-cta{ display:flex; align-items:center; gap:.6rem; }
+
+    /* Mobile menu */
+    .menu-btn{ display:none; width:44px; height:44px; border:1px solid rgba(255,255,255,.15); border-radius:12px; background:transparent; }
+    @media (max-width: 900px){
+      .nav ul{ display:none; }
+      .menu-btn{ display:inline-flex; align-items:center; justify-content:center; }
+    }
+
+    /* Mobile drawer */
+    .drawer{ position:fixed; inset:0 0 0 auto; width:min(360px, 92vw); background:var(--bg-soft); transform:translateX(100%); transition: transform .25s ease; z-index:60; border-left:1px solid rgba(255,255,255,.08); box-shadow: -20px 0 40px rgba(0,0,0,.45); }
+    .drawer.open{ transform:none; }
+    .drawer header{ display:flex; align-items:center; justify-content:space-between; padding:1rem; border-bottom:1px solid rgba(255,255,255,.08); backdrop-filter:none; background:transparent; position:relative; }
+    .drawer nav{ padding:1rem; }
+    .drawer a{ display:block; padding:.9rem 1rem; border-radius:12px; color:var(--muted); }
+    .drawer a:hover{ background:rgba(255,255,255,.08); color:var(--text); }
+
+    /* Hero */
+    .hero{ position:relative; padding: clamp(80px, 16vh, 160px) 0 80px; overflow:hidden; }
+    .hero .grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; }
+    @media (max-width: 1000px){ .hero .grid{ grid-template-columns:1fr; } }
+    .blob{ position:absolute; filter: blur(80px); opacity:.6; pointer-events:none; }
+    .blob.one{ width:520px; height:520px; background: radial-gradient(circle, var(--accent) 0%, rgba(255,122,217,0) 70%); top:-120px; left:-120px; }
+    .blob.two{ width:560px; height:560px; background: radial-gradient(circle, var(--accent-2) 0%, rgba(159,140,255,0) 70%); bottom:-140px; right:-140px; }
+
+    .kicker{ margin-bottom:1rem; }
+    .hero h2{ font-size: clamp(2rem, 4vw, 3.2rem); line-height:1.15; margin:0 0 1rem; }
+    .hero p{ color:var(--muted); margin: 0 0 1.2rem; }
+    .cta-row{ display:flex; gap:.8rem; flex-wrap:wrap; }
+
+    .stat-row{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:1.8rem; }
+    .stat{ padding:1rem; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); text-align:center; }
+    .stat strong{ display:block; font-size:1.6rem; }
+    .stat span{ color:var(--muted); font-size:.9rem; }
+
+    .hero-art{ position:relative; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow:hidden; background:linear-gradient(135deg, rgba(255,122,217,.15), rgba(159,140,255,.15)); border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .hero-art .placeholder{ position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-weight:600; }
+
+    /* Features */
+    section{ padding: 70px 0; }
+    .section-head{ display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:28px; }
+    .section-head h3{ font-size: clamp(1.4rem, 2.6vw, 2rem); margin:0; }
+
+    .features{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; }
+    @media (max-width: 1000px){ .features{ grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 560px){ .features{ grid-template-columns:1fr; } }
+    .feature{ padding:18px; border-radius: var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); position:relative; overflow:hidden; }
+    .feature::after{ content:""; position:absolute; inset:auto -20% -40% -20%; height:60%; background: radial-gradient(60% 60% at 50% 0%, rgba(255,122,217,.12), transparent 70%); }
+    .feature .icon{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--accent), var(--accent-2)); margin-bottom:.8rem; box-shadow:0 8px 18px rgba(159,140,255,.28); }
+    .feature h4{ margin:.2rem 0 .4rem; }
+    .feature p{ color:var(--muted); font-size:.95rem; }
+
+    /* Programs Grid */
+    .programs{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; }
+    @media (max-width: 1000px){ .programs{ grid-template-columns:repeat(2, 1fr);} }
+    @media (max-width: 680px){ .programs{ grid-template-columns:1fr;} }
+    .program{ overflow:hidden; border-radius: var(--radius); background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; }
+    .program .media{ aspect-ratio: 16/9; background:linear-gradient(135deg, rgba(255,122,217,.16), rgba(108,229,232,.12)); display:grid; place-items:center; color:var(--muted); }
+    .program .body{ padding:1rem; display:flex; flex-direction:column; gap:.65rem; }
+
+    /* Pricing */
+    .pricing{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; align-items:stretch; }
+    @media (max-width: 900px){ .pricing{ grid-template-columns:1fr; } }
+    .price-card{ border-radius: var(--radius-lg); padding:1.2rem; position:relative; background: radial-gradient(120% 120% at 100% 0%, rgba(159,140,255,.12), transparent 60%), var(--card); border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); display:flex; flex-direction:column; }
+    .price-card.pop{ outline: var(--ring); transform: translateY(-4px); }
+    .price-card h4{ margin:.2rem 0; }
+    .price{ font-size:2rem; font-weight:700; background:linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .ul{ list-style:none; display:grid; gap:.55rem; padding:.6rem 0 .9rem; color:var(--muted); }
+    .ul li::before{ content:"✔"; margin-right:.5rem; color:var(--accent-3); }
+    .price-card .btn{ margin-top:auto; }
+
+    /* Trainers */
+    .trainers{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; }
+    @media (max-width: 1100px){ .trainers{ grid-template-columns:repeat(3,1fr);} }
+    @media (max-width: 800px){ .trainers{ grid-template-columns:repeat(2,1fr);} }
+    @media (max-width: 520px){ .trainers{ grid-template-columns:1fr;} }
+    .trainer{ background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
+    .trainer .photo{ aspect-ratio: 4/3; background:linear-gradient(135deg, rgba(255,122,217,.18), rgba(159,140,255,.15)); display:grid; place-items:center; color:var(--muted); }
+    .trainer .info{ padding:1rem; display:flex; flex-direction:column; gap:.3rem; }
+    .chips{ display:flex; gap:.4rem; flex-wrap:wrap; }
+
+    /* Schedule */
+    .schedule{ overflow:auto; border-radius: var(--radius); border:1px solid rgba(255,255,255,.08); }
+    table{ width:100%; border-collapse:collapse; }
+    th, td{ padding:14px 12px; text-align:left; }
+    thead{ background:linear-gradient(135deg, rgba(255,122,217,.14), rgba(159,140,255,.14)); }
+    tbody tr:nth-child(even){ background:rgba(255,255,255,.03); }
+
+    /* Gallery */
+    .gallery{ display:grid; grid-template-columns:repeat(6, 1fr); gap:.6rem; }
+    @media (max-width: 900px){ .gallery{ grid-template-columns:repeat(3,1fr);} }
+    @media (max-width: 520px){ .gallery{ grid-template-columns:repeat(2,1fr);} }
+    .gallery .g{ aspect-ratio:1/1; border-radius:16px; overflow:hidden; background:linear-gradient(135deg, rgba(255,122,217,.16), rgba(108,229,232,.14)); border:1px solid rgba(255,255,255,.08); }
+
+    /* Testimonials */
+    .testimonials{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    @media (max-width: 1000px){ .testimonials{ grid-template-columns:1fr; } }
+    .quote{ padding:1rem; border-radius: var(--radius); background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); }
+    .quote p{ margin:.3rem 0; color:var(--muted); }
+
+    /* FAQ (details/summary) */
+    .faq{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    @media (max-width: 900px){ .faq{ grid-template-columns:1fr; } }
+    details{ border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: .8rem 1rem; background: rgba(255,255,255,.03); }
+    summary{ cursor:pointer; list-style:none; font-weight:600; }
+    summary::-webkit-details-marker{ display:none; }
+
+    /* CTA Banner */
+    .cta{ position:relative; overflow:hidden; border-radius: var(--radius-lg); padding:1.2rem; background: radial-gradient(160% 110% at -10% 120%, rgba(159,140,255,.22), transparent 40%), radial-gradient(140% 100% at 120% -10%, rgba(255,122,217,.22), transparent 40%), linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); }
+    .cta .row{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+
+    /* Contact */
+    .contact-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:1rem; }
+    @media (max-width: 980px){ .contact-grid{ grid-template-columns:1fr; } }
+    .form{ padding:1rem; border-radius: var(--radius); border:1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); }
+    .form .row{ display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+    @media (max-width:640px){ .form .row{ grid-template-columns:1fr; } }
+    input, textarea, select{ width:100%; background:#120e1d; color:var(--text); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:.8rem .9rem; outline:none; }
+    input:focus, textarea:focus, select:focus{ box-shadow: var(--ring); border-color: transparent; }
+
+    /* Footer */
+    footer{ margin-top:60px; padding: 40px 0 30px; border-top:1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)); }
+    .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:1rem; }
+    @media (max-width: 980px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+    @media (max-width: 560px){ .footer-grid{ grid-template-columns:1fr; } }
+    .social{ display:flex; gap:.6rem; }
+    .social a{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
+
+    .small{ color:var(--muted); font-size:.9rem; }
+
+    /* Back to top */
+    .top-btn{ position:fixed; right:16px; bottom:16px; border:1px solid rgba(255,255,255,.15); background:rgba(17,14,27,.7); width:46px; height:46px; display:grid; place-items:center; border-radius:12px; cursor:pointer; backdrop-filter: blur(6px); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; }
+    .top-btn.show{ opacity:1; pointer-events:auto; }
+    .top-btn:hover{ transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Naff Fitness</h1>
+      </div>
+      <ul class="links">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn ghost" href="#pricing">Try Free</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <aside class="drawer" id="drawer">
+    <header>
+      <strong style="padding-left:.2rem">Menu</strong>
+      <button class="menu-btn" id="closeDrawer" aria-label="Close">✕</button>
+    </header>
+    <nav>
+      <a href="#home" onclick="closeDrawer()">Home</a>
+      <a href="#features" onclick="closeDrawer()">Features</a>
+      <a href="#programs" onclick="closeDrawer()">Programs</a>
+      <a href="#pricing" onclick="closeDrawer()">Pricing</a>
+      <a href="#trainers" onclick="closeDrawer()">Trainers</a>
+      <a href="#gallery" onclick="closeDrawer()">Gallery</a>
+      <a href="#contact" onclick="closeDrawer()">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero container" id="home">
+    <span class="pill kicker">✨ Cute Dark Fitness • Kolkata</span>
+    <div class="grid">
+      <div>
+        <h2>Make Fitness <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;">Fun & Aesthetic</span></h2>
+        <p>Work out with good vibes and soft neon energy. Personalized plans, friendly trainers, and a community that cheers you on. Replace the images with your own — everything’s ready.</p>
+        <div class="cta-row">
+          <a class="btn" href="#pricing">Start Free Trial</a>
+          <a class="btn ghost" href="#programs">Explore Programs</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>5k+</strong><span>Happy Members</span></div>
+          <div class="stat"><strong>40+</strong><span>Weekly Classes</span></div>
+          <div class="stat"><strong>24/7</strong><span>Support</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <!-- Replace this placeholder with your own hero image -->
+        <div class="placeholder">Add your hero image here (img/hero.jpg)</div>
+      </div>
+    </div>
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h3>Features you’ll love</h3>
+        <span class="tag">No intimidation • All motivation</span>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="icon">🏋️‍♀️</div>
+          <h4>Smart Strength Zones</h4>
+          <p>Organized areas for push, pull, legs & mobility — flow through workouts without waiting.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🧘‍♀️</div>
+          <h4>Yoga & Mobility</h4>
+          <p>Daily restorative classes with soft lighting and calming playlists.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">⚡</div>
+          <h4>HIIT & Cardio</h4>
+          <p>Short, spicy sessions that keep your heart happy and energy high.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🍽️</div>
+          <h4>Diet Coaching</h4>
+          <p>Simple meal guidance that fits your lifestyle — no stress, no extremes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-head">
+        <h3>Programs & Classes</h3>
+        <span class="tag">Swap the images with yours</span>
+      </div>
+      <div class="programs">
+        <article class="program">
+          <div class="media">Image: Strength (img/program-strength.jpg)</div>
+          <div class="body">
+            <h4>Strong & Sweet</h4>
+            <p class="small">Progressive strength training with accessory work for symmetry.</p>
+            <div class="chips">
+              <span class="tag">Beginner</span><span class="tag">3x/week</span>
+            </div>
+          </div>
+        </article>
+        <article class="program">
+          <div class="media">Image: HIIT (img/program-hiit.jpg)</div>
+          <div class="body">
+            <h4>Spicy HIIT</h4>
+            <p class="small">Quick 25–30 min sessions. Sweat, smile, done.</p>
+            <div class="chips">
+              <span class="tag">All Levels</span><span class="tag">Daily</span>
+            </div>
+          </div>
+        </article>
+        <article class="program">
+          <div class="media">Image: Yoga (img/program-yoga.jpg)</div>
+          <div class="body">
+            <h4>Soft Yoga Flow</h4>
+            <p class="small">Gentle flows, breathwork & mobility for recovery.</p>
+            <div class="chips">
+              <span class="tag">Beginner</span><span class="tag">M/W/F</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h3>Membership Plans</h3>
+        <span class="tag">Pick what fits you best</span>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <h4>Basic</h4>
+          <div class="price">₹999/mo</div>
+          <ul class="ul">
+            <li>Gym access (8am–10pm)</li>
+            <li>Beginner program</li>
+            <li>Locker access</li>
+          </ul>
+          <button class="btn">Choose Basic</button>
+        </div>
+        <div class="price-card pop">
+          <h4>Premium</h4>
+          <div class="price">₹1999/mo</div>
+          <ul class="ul">
+            <li>24/7 access</li>
+            <li>All classes & yoga</li>
+            <li>Diet guidance</li>
+            <li>2 PT sessions / mo</li>
+          </ul>
+          <button class="btn">Choose Premium</button>
+        </div>
+        <div class="price-card">
+          <h4>Couple</h4>
+          <div class="price">₹2999/mo</div>
+          <ul class="ul">
+            <li>Everything in Premium</li>
+            <li>+ Buddy discounts</li>
+            <li>+ Priority booking</li>
+          </ul>
+          <button class="btn">Choose Couple</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section id="trainers">
+    <div class="container">
+      <div class="section-head">
+        <h3>Meet the Trainers</h3>
+        <span class="tag">Friendly • Certified • Supportive</span>
+      </div>
+      <div class="trainers">
+        <div class="trainer">
+          <div class="photo">Add photo (img/trainer1.jpg)</div>
+          <div class="info">
+            <strong>Ananya D.</strong>
+            <span class="small">Strength & Conditioning</span>
+            <div class="chips"><span class="tag">CSCS</span><span class="tag">5 yrs</span></div>
+          </div>
+        </div>
+        <div class="trainer">
+          <div class="photo">Add photo (img/trainer2.jpg)</div>
+          <div class="info">
+            <strong>Rohit S.</strong>
+            <span class="small">HIIT & Boxing</span>
+            <div class="chips"><span class="tag">ACE</span><span class="tag">7 yrs</span></div>
+          </div>
+        </div>
+        <div class="trainer">
+          <div class="photo">Add photo (img/trainer3.jpg)</div>
+          <div class="info">
+            <strong>Meera P.</strong>
+            <span class="small">Yoga & Mobility</span>
+            <div class="chips"><span class="tag">RYT-500</span><span class="tag">6 yrs</span></div>
+          </div>
+        </div>
+        <div class="trainer">
+          <div class="photo">Add photo (img/trainer4.jpg)</div>
+          <div class="info">
+            <strong>Aarav K.</strong>
+            <span class="small">Nutrition Coach</span>
+            <div class="chips"><span class="tag">PN1</span><span class="tag">4 yrs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="container">
+      <div class="section-head">
+        <h3>Weekly Schedule</h3>
+        <span class="tag">Tap & save as image if you want</span>
+      </div>
+      <div class="schedule">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+              <th>Sat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>7:00</td>
+              <td>Yoga Flow</td>
+              <td>HIIT 25</td>
+              <td>Yoga Flow</td>
+              <td>Mobility</td>
+              <td>Yoga Flow</td>
+              <td>Bootcamp</td>
+            </tr>
+            <tr>
+              <td>18:30</td>
+              <td>Strength (Push)</td>
+              <td>Strength (Pull)</td>
+              <td>HIIT 30</td>
+              <td>Strength (Legs)</td>
+              <td>Boxing Basics</td>
+              <td>Partner WOD</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h3>Gallery</h3>
+        <span class="tag">Replace with your photos</span>
+      </div>
+      <div class="gallery">
+        <div class="g">img/gallery-1.jpg</div>
+        <div class="g">img/gallery-2.jpg</div>
+        <div class="g">img/gallery-3.jpg</div>
+        <div class="g">img/gallery-4.jpg</div>
+        <div class="g">img/gallery-5.jpg</div>
+        <div class="g">img/gallery-6.jpg</div>
+        <div class="g">img/gallery-7.jpg</div>
+        <div class="g">img/gallery-8.jpg</div>
+        <div class="g">img/gallery-9.jpg</div>
+        <div class="g">img/gallery-10.jpg</div>
+        <div class="g">img/gallery-11.jpg</div>
+        <div class="g">img/gallery-12.jpg</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <h3>Member Love</h3>
+        <span class="tag">Real stories, cute vibes</span>
+      </div>
+      <div class="testimonials">
+        <div class="quote">
+          <strong>⭐️⭐️⭐️⭐️⭐️ Ananya</strong>
+          <p>“The trainers are so friendly. I finally enjoy workouts — and the aesthetic makes me happy.”</p>
+        </div>
+        <div class="quote">
+          <strong>⭐️⭐️⭐️⭐️⭐️ Rohit</strong>
+          <p>“Perfect blend of serious training and soft vibes. The HIIT classes are 🔥.”</p>
+        </div>
+        <div class="quote">
+          <strong>⭐️⭐️⭐️⭐️⭐️ Zoya</strong>
+          <p>“Love the yoga room and the music. I stay consistent because it feels good to be here.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h3>FAQ</h3>
+        <span class="tag">Quick answers</span>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need experience to start?</summary>
+          <p class="small">Nope! We have beginner-friendly programs and trainers guide you from day one.</p>
+        </details>
+        <details>
+          <summary>Can I pause my membership?</summary>
+          <p class="small">Yes, you can freeze your plan for up to 30 days per year. Talk to the desk.</p>
+        </details>
+        <details>
+          <summary>Do you offer diet coaching?</summary>
+          <p class="small">Yes! Premium plans include personalized diet guidance.</p>
+        </details>
+        <details>
+          <summary>Is there a women-only area?</summary>
+          <p class="small">We schedule women-only hours and have privacy-friendly spaces.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container cta">
+    <div class="row">
+      <div>
+        <h3 style="margin:.2rem 0 .4rem">Ready to glow up? ✨</h3>
+        <p class="small" style="max-width:52ch">Join now and get a free movement screen + starter plan tailored to your goals.</p>
+      </div>
+      <div>
+        <a class="btn" href="#contact">Claim Offer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h3>Contact Us</h3>
+        <span class="tag">We reply within 24 hrs</span>
+      </div>
+      <div class="contact-grid">
+        <form class="form" onsubmit="event.preventDefault(); alert('Thanks! We will reach out soon.');">
+          <div class="row">
+            <div>
+              <label class="small" for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required>
+            </div>
+            <div>
+              <label class="small" for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="Your phone">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="small" for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label class="small" for="plan">Plan</label>
+              <select id="plan">
+                <option>Basic</option>
+                <option>Premium</option>
+                <option>Couple</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:.6rem">
+            <label class="small" for="msg">Goals</label>
+            <textarea id="msg" rows="4" placeholder="Tell us about your goals…"></textarea>
+          </div>
+          <div style="display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap;">
+            <button class="btn" type="submit">Send Message</button>
+            <button class="btn ghost" type="reset">Reset</button>
+          </div>
+        </form>
+        <div class="card" style="padding:1rem;">
+          <h4 style="margin:.2rem 0 .6rem;">Visit Us</h4>
+          <p class="small">📍 Park Street, Kolkata
+            <br/>🕒 6:00–22:00 (Mon–Sat)
+            <br/>☎️ +91 98765 43210
+          </p>
+          <div class="glass" style="margin-top:1rem; border-radius:16px; overflow:hidden; aspect-ratio: 16/9; display:grid; place-items:center; color:var(--muted);">
+            Map / Photo placeholder (img/map.jpg)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.6rem"><div class="logo"></div><h1>Naff Fitness</h1></div>
+        <p class="small">Cute dark fitness made simple. Replace the placeholders with your images inside the <code>img/</code> folder.</p>
+        <div class="social" style="margin-top:.6rem;">
+          <a href="#" aria-label="Instagram">♡</a>
+          <a href="#" aria-label="Twitter">✦</a>
+          <a href="#" aria-label="Facebook">★</a>
+        </div>
+      </div>
+      <div>
+        <strong>Programs</strong>
+        <ul class="ul" style="padding-left:0;">
+          <li>Strength</li>
+          <li>HIIT</li>
+          <li>Yoga</li>
+          <li>Mobility</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <ul class="ul" style="padding-left:0;">
+          <li>About</li>
+          <li>Careers</li>
+          <li>Press</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Support</strong>
+        <ul class="ul" style="padding-left:0;">
+          <li>Help Center</li>
+          <li>Contact</li>
+          <li>Privacy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <span class="small">© 2025 Naff Fitness. All rights reserved.</span>
+      <a class="tag" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Back to top floating button -->
+  <button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    const closeBtn = document.getElementById('closeDrawer');
+    const topBtn = document.getElementById('topBtn');
+
+    function closeDrawer(){ drawer.classList.remove('open'); }
+    menuBtn?.addEventListener('click', ()=> drawer.classList.add('open'));
+    closeBtn?.addEventListener('click', closeDrawer);
+
+    // Back to top visibility
+    window.addEventListener('scroll', ()=>{
+      if (window.scrollY > 300) { topBtn.classList.add('show'); }
+      else { topBtn.classList.remove('show'); }
+    });
+    topBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  </script>
+</body>
+</html>

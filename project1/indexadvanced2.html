@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naff Fitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+HU&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            background: #111;
+        }
+
+        header {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+        }
+
+        header img {
+            width: 80px;
+            filter: invert(100%);
+        }
+
+        header .logo-text {
+            font-family: "Playwrite HU", cursive;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #ff3c3c;
+            border-bottom: 2px solid #ff3c3c;
+        }
+
+        .btn {
+            background: #ff3c3c;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e60000;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('img/gym2.jpg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 50px;
+            background: #1a1a1a;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #ff3c3c;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 50px;
+            background: #111;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #ff3c3c;
+        }
+
+        .service-box {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .service {
+            background: #222;
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            margin: 15px;
+            transition: 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+            background: #333;
+        }
+
+        .service h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #ff3c3c;
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 100px 50px;
+            background: #1a1a1a;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #ff3c3c;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+        }
+
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 20px;
+            color: #bbb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="img/logo.jpg" alt="logo">
+            <span class="logo-text">Naff Fitness</span>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Programs</a></li>
+                <li><a href="#contact">Join Now</a></li>
+            </ul>
+        </nav>
+        <button class="btn">Call Now</button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Transform Your Body</h1>
+        <p>Join the best fitness center in Kolkata</p>
+        <button class="btn">Get Started</button>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>At Naff Fitness, we are dedicated to helping you achieve your health and fitness goals. 
+        Whether you're looking to lose weight, build muscle, or improve endurance, our expert trainers 
+        and state-of-the-art facilities are here for you.</p>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <h2>Our Programs</h2>
+        <div class="service-box">
+            <div class="service">
+                <h3>Weight Training</h3>
+                <p>Build strength with customized weight training programs.</p>
+            </div>
+            <div class="service">
+                <h3>Cardio & HIIT</h3>
+                <p>Burn fat and improve stamina with intensive cardio sessions.</p>
+            </div>
+            <div class="service">
+                <h3>Yoga & Flexibility</h3>
+                <p>Improve balance, flexibility, and inner peace with yoga classes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Join Now</h2>
+        <form>
+            <div class="form-group">
+                <input type="text" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Your Email">
+            </div>
+            <div class="form-group">
+                <input type="number" placeholder="Your Phone">
+            </div>
+            <div class="form-group">
+                <textarea rows="4" placeholder="Your Fitness Goals"></textarea>
+            </div>
+            <button class="btn">Submit</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Naff Fitness | Designed with ❤️</p>
+    </footer>
+
+</body>
+</html>
